@@ -1,19 +1,22 @@
 {
     "Default": {
-        "blacklisted": []
+        "weapon_blacklisted": [],
+        "reskin_blacklisted": []
     },
     "No Impulse": {
-        "blacklisted": [
+        "weapon_blacklisted": [
             "Impulse Bomb",
             "Impulse Remote Explosive",
             "Impulse Nuke"
-        ]
+        ],
+        "reskin_blacklisted": []
     },
     "No Impacts": {
-        "blacklisted": [
+        "weapon_blacklisted": [
             "Impact Bomb",
             "Small Impact Bomb",
             "Bouncy Impact Bomb"
-        ]
+        ],
+        "reskin_blacklisted": []
     }
 }

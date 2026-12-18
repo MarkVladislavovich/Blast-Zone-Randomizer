@@ -61,14 +61,14 @@ class MenuUI:
 
         # Boxes for the weapons
         for weapon in weapon_library:
-            if weapon.get("type") == "None":
-                continue  # Skips the placeholder
 
             # Weapon Filter
+            if blacklist_type == "Weapon" and weapon.get("type") != "stock":
+                continue
 
             # Reskin Filter
-
-            # Existing Checkbox Code
+            if blacklist_type == "Reskin" and weapon.get("type") not in ("prestige_reskin", "regular_reskin"):
+                continue
 
             # the current blacklist taken from BlacklistManager
             var = tk.BooleanVar(value=weapon["name"] in active_blacklist)

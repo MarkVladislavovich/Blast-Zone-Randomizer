@@ -14,10 +14,15 @@ class PresetManager:
         self.load_presets()
 
         if "Default" not in self.presets: # Failsafe that loads the default if it cannot find a Preset.
-            self.presets["Default"] = {"blacklisted": []}
+            self.presets["Default"] = self._default_preset()
 
         self.current_preset_name = "Default"
 
+    def _default_preset(self):
+        return {
+            "weapon_blacklisted": [],
+            "reskin_blacklisted": []
+        }
 
     def load_presets(self):
         import json # loads the presets stored in presets.json
@@ -25,8 +30,8 @@ class PresetManager:
             with open(self.preset_file, "r") as f:
                 self.presets = json.load(f)
         except FileNotFoundError:
+            self.presets = {"Default": self._default_preset()}
             # If it cant find the file, it'll default.
-            self.presets = {"Default": {"blacklisted": []}}
 
     def active_preset(self):
         # Check what preset is currently being used
