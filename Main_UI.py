@@ -225,9 +225,15 @@ class MainUI:
         width=40, height=4, command=self.ui_manager.disable_5th_slot)
         self.btn_disable_5th.pack(pady=10)
 
-        # Blacklist
-        self.btn_blacklist = tk.Button(self.options_frame, text="Edit Blacklist", width=40, height=4)
-        self.btn_blacklist.pack(pady=10)
+        # Weapon blacklist button
+        self.btn_weapon_blacklist = tk.Button(self.options_frame, text="Edit Weapon Blacklist", width=16, height=4)
+        self.btn_weapon_blacklist.pack(pady=5,side="left")
+
+        # Weapon blacklist button but for RESKINS :despair:
+        self.btn_reskin_blacklist = tk.Button(self.options_frame, text="Edit Reskin Blacklist", width=16, height=4)
+        self.btn_reskin_blacklist.pack(pady=5, side="right")
+
+
 
         # Scary Generate Button
         self.btn_generate = tk.Button(

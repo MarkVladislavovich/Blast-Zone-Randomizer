@@ -39,12 +39,19 @@ class UIManager:
 
         if hasattr(self.ui, 'btn_enable_reskin'):
             self.ui.btn_enable_reskin.config(command=self.toggle_reskin)
+
         if hasattr(self.ui, 'btn_enable_empty'):
             self.ui.btn_enable_empty.config(command=self.toggle_empty)
+
         if hasattr(self.ui, 'btn_generate'):
             self.ui.btn_generate.config(command=self.generate_loadout)
-        if hasattr(self.ui, 'btn_blacklist'):
-            self.ui.btn_blacklist.config(command=self.ui.menu_ui.open_blacklist)
+
+        if hasattr(self.ui, 'btn_weapon_blacklist'):
+            self.ui.btn_weapon_blacklist.config(command=lambda: self.ui.menu_ui.open_blacklist("Weapon"))
+
+        if hasattr(self.ui, 'btn_reskin_blacklist'):
+            self.ui.btn_reskin_blacklist.config(command=lambda: self.ui.menu_ui.open_blacklist("Reskin"))
+
         if hasattr(self.ui, 'btn_disable_5th'):
             self.ui.btn_disable_5th.config(command=self.disable_5th_slot)
 

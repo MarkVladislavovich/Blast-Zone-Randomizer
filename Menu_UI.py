@@ -12,21 +12,27 @@ class MenuUI:
 
     # Blacklist Menu Stuff
 
- # ------------- Blacklist stuff
+ # ------------- Weapon Blacklist stuff
 
-    def open_blacklist(self):
+    def open_blacklist(self, blacklist_type):
+        print("[DEBUG] open_blacklist() started")
+        print(f"[DEBUG] Blacklist type requested: {blacklist_type}")
+
         weapon_library, active_blacklist = self.ui_manager.get_blacklist_data()
+
+        print(f"[DEBUG] Weapon library entries: {len(weapon_library)}")
+        print(f"[DEBUG] Active blacklist entries: {len(active_blacklist)}")
 
         # First creates the new window
         self.blacklist_window = tk.Toplevel(self.root)
-        self.blacklist_window.title("Edit Blacklist")
+        self.blacklist_window.title(f"Edit {blacklist_type.title()} Blacklist")
         self.blacklist_window.geometry("450x550")
         self.blacklist_window.configure(bg="white")
         # Prevents window from scaling
         self.blacklist_window.resizable(False, True)
 
         # Gives the big ol fancy heading text
-        (tk.Label(self.blacklist_window, text="Disable Weapons",
+        (tk.Label(self.blacklist_window, text=f"Disable {blacklist_type.title()}",
                   font=("TkDefaultFont", 16, "bold"), bg="white").pack(pady=10))
 
         # List that has the scroll list
@@ -57,6 +63,12 @@ class MenuUI:
         for weapon in weapon_library:
             if weapon.get("type") == "None":
                 continue  # Skips the placeholder
+
+            # Weapon Filter
+
+            # Reskin Filter
+
+            # Existing Checkbox Code
 
             # the current blacklist taken from BlacklistManager
             var = tk.BooleanVar(value=weapon["name"] in active_blacklist)
@@ -91,6 +103,9 @@ class MenuUI:
         self.ui_manager.clear_blacklist()
         for var in self.blacklist_vars.values():
             var.set(False)
+
+ # ------------- Reskin Blacklist stuff
+
 
 
  # ------------- Settings menu stuff
